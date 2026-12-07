@@ -31,7 +31,7 @@ description: |
   This snap is a content provider. It ships:
     - imagick.so, built against PHP 8.4.28 (PHP API 20240924, non-ZTS),
       the exact PHP source the nextcloud snap uses;
-    - a self-built, full-featured ImageMagick 7.1.2-36 (Q16HDRI) with
+    - a self-built, full-featured ImageMagick 7.1.2-37 (Q16HDRI) with
       librsvg (SVG), libheif (HEIC/HEIF), libtiff, libwebp, libjpeg,
       libpng, lcms2, freetype/fontconfig and ghostscript (PDF/PS/AI);
     - ImageMagick's stock policy.xml.
@@ -97,8 +97,8 @@ parts:
   # the autotools plugin.
   imagemagick:
     plugin: autotools
-    source: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-36.tar.gz
-    source-checksum: sha256/5ba807e38a6bcb7c3c96a166485e270c5017aaa6b166f0440dc4b2badf6e6167
+    source: https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.2-37.tar.gz
+    source-checksum: sha256/197726f9d5834a74efcf31846edcada92ff9a939045916c1a2b267d5830fadb0
     source-type: tar
     autotools-configure-parameters:
       - --prefix=/usr
@@ -312,6 +312,6 @@ parts:
       # <imagick>+im<ImageMagick>+php<PHP it was built against>. Kept as a
       # literal: .github/scripts/track_upstream.py rewrites it on a bump,
       # and security-rebuild.yml looks for it to find the release commit.
-      craftctl set version="3.8.1+im7.1.2-36+php8.4.28"
+      craftctl set version="3.8.1+im7.1.2-37+php8.4.28"
     prime:
       - extensions/php
